@@ -1,0 +1,42 @@
+# Nezha-9R — two-stage, partially reusable kerolox launcher.
+# Public Falcon-9-class figures (Block-5-era lengths, dry masses, engine
+# thrust/Isp), rounded; component mass split, leg/fin/RCS sizes and the
+# engine-group layout are Nezha design assumptions. Propellant: densified
+# (subcooled LOX, chilled RP-1) loads calibrated to Falcon 9 webcast telemetry
+# (Iridium NEXT 8: lift-off T/W 1.32 measured over T+2-8 s, 34 m/s^2 at
+# T+140 s) -- docs/realism.md.
+name: Nezha-9R
+description: >
+  Two-stage partially reusable kerolox launcher (Falcon-9-class figures): nine
+  gimbaled sea-level engines, four grid fins, four landing legs and nitrogen RCS
+  on the booster; one vacuum engine on the upper stage; 5.2 m fairing.
+stages:
+  - name: booster
+    length: 41.2
+    diameter: 3.66
+    structure_mass: 17920
+    color: "#eceff1"
+    tanks: {type: kerolox_densified, mass: 428000, bottom: 1.0, order: fuel_low}
+    engines:
+      - {type: nz-k1, count: 9, layout: center_ring, ring_radius: 1.25, mount_station: 1.6, gimbal: all}
+    # Throttle groups -> command channels 0..2: all nine, centre + two (boostback/entry), centre only.
+    groups: {all: all, three: [0, 1, 5], center: [0]}
+    grid_fins: {count: 4, station: 40.0, span: 1.2, chord: 1.5, azimuth_deg: 45, mass: 300,
+                max_deflection_deg: 20, rate_deg_s: 40}
+    legs: {count: 4, attach_station: 10.0, foot_station: -1.5, foot_radius: 8.5, azimuth_deg: 45,
+           mass: 525, deploy_time: 3.0, stroke: 0.6, friction: 0.6, drag_area: 2.0}
+    rcs: {type: cold_gas_n2, thrust: 3000, stations: [38.5], propellant_mass: 500, mass: 200}
+  - name: upper
+    length: 13.8
+    diameter: 3.66
+    structure_mass: 3430
+    color: "#f5f5f5"
+    tanks: {type: kerolox_densified, mass: 116000, bottom: 0.5, order: fuel_low}
+    engines:
+      - {type: nz-k1v, count: 1, mount_station: 1.0}
+    rcs: {type: cold_gas_n2, thrust: 400, stations: [13.0], propellant_mass: 150, mass: 80}
+payload:
+  adapter_mass: 100
+  fairing: {length: 13.1, diameter: 5.2, mass: 1900, nose_fraction: 0.45, shape: ogive}
+  items:
+    - {name: sat, mass: 2500, count: 4, length: 2.0, diameter: 2.0}

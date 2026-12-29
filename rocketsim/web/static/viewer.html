@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RocketSim Webcast</title>
+  <link href="/static/vendor/fonts/barlow.css" rel="stylesheet">
+  <script type="importmap">
+  {"imports": {"three": "/static/vendor/three/build/three.module.js",
+               "three/addons/": "/static/vendor/three/examples/jsm/",
+               "three/examples/jsm/": "/static/vendor/three/examples/jsm/",
+               "three-mesh-bvh": "/static/vendor/three-mesh-bvh/src/index.js",
+               "three-gpu-pathtracer": "/static/vendor/three-gpu-pathtracer/src/index.js"}}
+  </script>
+  <style>
+    :root { --fg: #f4f7fa; --dim: rgba(244,247,250,0.62); --line: rgba(244,247,250,0.35); --hot: #ffb347; }
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; color: var(--fg);
+                 font-family: "Barlow Semi Condensed", "Segoe UI", system-ui, sans-serif; }
+    #view { position: fixed; inset: 0; }
+    #view canvas { display: block; }
+    .hud { position: fixed; pointer-events: none; text-shadow: 0 0 6px rgba(0,0,0,0.65); }
+    #title { top: 18px; left: 24px; font-weight: 500; letter-spacing: 0.12em; font-size: 15px; }
+    #title small { display: block; color: var(--dim); font-weight: 300; letter-spacing: 0.08em; font-size: 13px; margin-top: 2px; }
+    #bottom { left: 0; right: 0; bottom: 0; height: 150px;
+              background: linear-gradient(to top, rgba(0,0,0,0.72), rgba(0,0,0,0.0)); }
+    .stage { position: absolute; bottom: 26px; width: 330px; display: flex; gap: 18px; align-items: flex-end; }
+    .stage.s1 { left: 34px; } .stage.s2 { right: 34px; flex-direction: row-reverse; text-align: right; }
+    .stage .name { font-size: 12px; letter-spacing: 0.22em; color: var(--dim); margin-bottom: 4px; }
+    .gauge { width: 92px; text-align: center; }
+    .gauge svg { width: 92px; height: 58px; display: block; }
+    .gauge .val { font-size: 25px; font-weight: 500; margin-top: -30px; letter-spacing: 0.02em; }
+    .gauge .unit { font-size: 10px; letter-spacing: 0.2em; color: var(--dim); }
+    .engines svg { width: 64px; height: 64px; }
+    .prop { display: flex; gap: 5px; height: 54px; align-items: flex-end; }
+    .prop .bar { width: 7px; height: 100%; border: 1px solid var(--line); position: relative; }
+    .prop .bar i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--fg); }
+    .prop .lbl { font-size: 9px; letter-spacing: 0.1em; color: var(--dim); writing-mode: vertical-rl; transform: rotate(180deg); }
+    #clock { left: 50%; transform: translateX(-50%); bottom: 64px; text-align: center; }
+    #clock .t { font-size: 34px; font-weight: 500; letter-spacing: 0.08em; }
+    #clock .m { font-size: 12px; color: var(--dim); letter-spacing: 0.25em; }
+    #timeline { left: 50%; transform: translateX(-50%); bottom: 26px; width: 34vw; height: 52px; overflow: hidden; }
+    #timeline .axis { position: absolute; left: 0; right: 0; top: 9px; height: 1px; background: var(--line); }
+    #timeline .done { position: absolute; left: 0; top: 8px; height: 3px; background: var(--fg); }
+    #timeline .ev { position: absolute; top: 4px; width: 9px; height: 9px; margin-left: -5px; border-radius: 50%;
+                    border: 1px solid var(--fg); background: #000; }
+    #timeline .ev.past { background: var(--fg); }
+    #timeline .ev span { position: absolute; top: 13px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+                         font-size: 9.5px; letter-spacing: 0.12em; color: var(--dim); }
+    #timeline .ev.past span { color: var(--fg); }
+    #physics { top: 18px; right: 24px; font-size: 12.5px; text-align: right; line-height: 1.55; letter-spacing: 0.06em; }
+    #physics b { font-weight: 500; display: inline-block; min-width: 64px; }
+    #physics .k { color: var(--dim); }
+    #physics .warn { color: var(--hot); }
+    #banner { left: 50%; top: 18%; transform: translateX(-50%); font-size: 22px; letter-spacing: 0.35em; font-weight: 400;
+              opacity: 0; transition: opacity 0.6s; }
+    #controls { position: fixed; left: 24px; top: 70px; display: flex; flex-direction: column; gap: 6px; z-index: 5; }
+    #controls button, #controls select { background: rgba(10,14,18,0.55); color: var(--fg); border: 1px solid var(--line);
+              font-family: inherit; font-size: 12px; letter-spacing: 0.12em; padding: 4px 10px; cursor: pointer; }
+    #controls button.on { border-color: var(--fg); background: rgba(244,247,250,0.15); }
+    #scrub { position: fixed; left: 0; right: 0; bottom: 0; height: 4px; z-index: 6; cursor: pointer; }
+    #scrub i { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(255,179,71,0.85); }
+    #msg { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 15px;
+           letter-spacing: 0.15em; color: var(--dim); }
+    body.clean #controls, body.clean #scrub { display: none; }
+    body.nohud .hud { display: none; }     /* ?hud=0: the picture alone (comparisons with real frames) */
+  </style>
+</head>
+<body>
+<div id="view"></div>
+<div id="msg">LOADING…</div>
+<div class="hud" id="title"></div>
+<div class="hud" id="physics"></div>
+<div class="hud" id="banner"></div>
+<div class="hud" id="bottom">
+  <div class="stage s1" id="s1"></div>
+  <div class="stage s2" id="s2"></div>
+</div>
+<div class="hud" id="clock"><div class="t" id="tclock">T+ 00:00:00</div><div class="m" id="tmission"></div></div>
+<div class="hud" id="timeline"><div class="axis"></div><div class="done" id="tdone"></div></div>
+<div id="controls">
+  <button data-cam="track">TRACKING</button>
+  <button data-cam="onboard">ONBOARD</button>
+  <button data-cam="engine">ENGINE</button>
+  <button data-cam="deck">DECK</button>
+  <button data-cam="rocket">ROCKET</button>
+  <button data-cam="chase">CHASE</button>
+  <button data-cam="wide">WIDE</button>
+  <button data-cam="ground">GROUND</button>
+  <button id="play">PAUSE</button>
+  <select id="speed"><option>1</option><option>2</option><option selected>5</option><option>10</option><option>30</option></select>
+</div>
+<div id="scrub"><i id="scrubbar"></i></div>
+<script type="module">
+  // Episodes of the vehicle simulator play in the webcast viewer; scenes of planned routes (&scene=...) in route.js;
+  // rendezvous and docking episodes in orbit (&orbit=1) in orbit.js.
+  const qs = new URLSearchParams(location.search);
+  import(qs.get("scene") ? "/static/route.js" : qs.get("orbit") ? "/static/orbit.js" : "/static/webcast.js");
+</script>
+</body>
+</html>

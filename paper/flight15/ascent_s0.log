@@ -1,0 +1,17 @@
+event                         flight 15  RocketSim    diff
+throttle_down_max_q                  58       53.2    -4.8
+booster_meco                        139      132.2    -6.8
+hot_staging                         141      134.2    -6.8
+boostback_start                     146      147.6    +1.6
+boostback_end                       182      177.8    -4.2
+booster_landing_burn_start          370      394.3   +24.3
+booster_landing_burn_end            395      432.8   +37.8
+ship_seco                           489      471.6   -17.4
+orbit (sim): {'perigee_km': 274.69, 'apogee_km': 277.8, 'inclination_deg': 30.5, 'outcome': 'success', 'max_q_kpa': 28.9, 'ship_prop_left_t': 97.8} flight 15: {'perigee_km': 276, 'apogee_km': 278, 'inclination_deg': 30.5}
+booster (sim, starship_catch): {'outcome': 'success', 'miss_m': 1.17, 'speed_at_arms': 1.52, 'max_q_kpa': 186.14, 'prop_left_t': 13.1, 'go': 1}
+ship (sim, ship_catch, success), seconds from the first engine start:
+  flip                   2       8.3
+  landing_burn_3         0       8.3
+  engines_3_to_1         5      12.8
+  catch                 12      34.5
+saved flight15/ascent_s0.json

@@ -1,0 +1,32 @@
+# Nezha-Ship (Mars) — Starship-class methalox ship configured for Mars landing.
+# Block-2-class public figures (9 m diameter, ~50 m long, Raptor-class engines);
+# landing propellant load, payload, flap/leg/RCS sizing are Nezha assumptions.
+name: Nezha-Ship-Mars
+description: >
+  Starship-class ship for Mars entry, descent and landing: three gimbaled
+  sea-level engines and three fixed vacuum engines, four drag flaps, six landing
+  legs, methalox hot-gas RCS; 100 t of cargo and the propellant reserved for landing.
+stages:
+  - name: ship
+    length: 50.0
+    diameter: 9.0
+    structure_mass: 78000
+    color: "#c0c4c8"
+    tanks: {type: methalox, mass: 120000, capacity: 1200000, bottom: 4.0}
+    engines:
+      - {type: nz-m2, count: 3, layout: ring, ring_radius: 1.0, azimuth_deg: 60, mount_station: 3.0, gimbal: all}
+      - {type: nz-m2v, count: 3, layout: ring, ring_radius: 3.3, mount_station: 3.0, gimbal: none}
+    # Throttle groups: all sea-level engines, one sea-level engine, vacuum engines.
+    groups: {sl: [0, 1, 2], vac: [3, 4, 5], one: [0]}
+    fins:
+      - {kind: flap, count: 2, station: 8.0, span: 4.0, chord: 12.0, azimuths_deg: [90, 270], mass: 3000,
+         max_deflection_deg: 45, rate_deg_s: 20}
+      - {kind: flap, count: 2, station: 42.0, span: 3.0, chord: 8.0, azimuths_deg: [90, 270], mass: 2000,
+         max_deflection_deg: 45, rate_deg_s: 20}
+    legs: {count: 6, attach_station: 8.0, foot_station: -2.0, foot_radius: 6.5, azimuth_deg: 30,
+           mass: 800, deploy_time: 3.0, stroke: 1.0, friction: 0.6, drag_area: 2.0}
+    rcs: {type: methalox_hot_gas, thrust: 40000, stations: [44.0, 8.0], propellant_mass: 3000, mass: 800}
+    nose: {shape: ogive, length: 12.0}
+payload:
+  items:
+    - {name: cargo, mass: 100000, length: 6.0, diameter: 8.0}

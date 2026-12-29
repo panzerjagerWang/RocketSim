@@ -1,0 +1,1 @@
+{"world": {"wind": {"surface_speed": 10.0, "peak_speed": 25.0, "jet_altitude": 3000.0, "jet_width": 3000.0, "gust_sigma": 2.0}}, "dispersions": {"wind_direction_deg": [0, 360], "wind_scale": [0.0, 1.0]}}

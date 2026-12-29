@@ -1,0 +1,70 @@
+{
+ "events": [
+  {
+   "event": "throttle_down_max_q",
+   "flight15_s": 58,
+   "rocketsim_s": 53.19999999999906
+  },
+  {
+   "event": "booster_meco",
+   "flight15_s": 139,
+   "rocketsim_s": 132.19999999999604
+  },
+  {
+   "event": "hot_staging",
+   "flight15_s": 141,
+   "rocketsim_s": 134.1999999999965
+  },
+  {
+   "event": "boostback_start",
+   "flight15_s": 146,
+   "rocketsim_s": 147.59999999999954
+  },
+  {
+   "event": "boostback_end",
+   "flight15_s": 182,
+   "rocketsim_s": 177.8000000000064
+  },
+  {
+   "event": "booster_landing_burn_start",
+   "flight15_s": 370,
+   "rocketsim_s": 394.3000000000556
+  },
+  {
+   "event": "booster_landing_burn_end",
+   "flight15_s": 395,
+   "rocketsim_s": 432.75000000006435
+  },
+  {
+   "event": "ship_seco",
+   "flight15_s": 489,
+   "rocketsim_s": 471.6000000000732
+  }
+ ],
+ "orbit": {
+  "perigee_km": 274.6857612478081,
+  "apogee_km": 277.80076382300814,
+  "inclination_deg": 30.5029880421043,
+  "outcome": "success",
+  "max_q_kpa": 28.903893364218412,
+  "ship_prop_left_t": 97.79976986458497
+ },
+ "booster": {
+  "outcome": "success",
+  "miss_m": 1.1748942521727388,
+  "speed_at_arms": 1.5159621155061085,
+  "max_q_kpa": 186.13641948629999,
+  "prop_left_t": 13.097966376315942,
+  "go": 1
+ },
+ "return_preset": "starship_catch",
+ "ship_from_ignition_s": {
+  "ignition": 0.0,
+  "flip": 8.299999999998349,
+  "landing_burn_3": 8.299999999998349,
+  "engines_3_to_1": 12.799999999997453,
+  "catch": 34.51999999999313
+ },
+ "ship_outcome": "success",
+ "reference": "https://en.wikipedia.org/wiki/Starship_flight_15 (read 2026-11-15); SpaceX webcast timeline as tabulated there"
+}

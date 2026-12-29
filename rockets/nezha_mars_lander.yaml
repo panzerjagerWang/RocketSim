@@ -1,0 +1,48 @@
+# Nezha-M — a Mars lander of the Phoenix / InSight kind (public figures of InSight:
+# 608 kg at entry, a 2.65 m 70-degree sphere-cone heat shield, a 11.8 m disk-gap-
+# band parachute opened at Mach ~1.7 about 11 km up, the heat shield dropped 15 s
+# later, the legs 10 s after that, the lander let go of the backshell ~1.1 km
+# above the ground at ~60 m/s, then twelve pulsed 302 N hydrazine thrusters down
+# to a 2.4 m/s touchdown on three legs; 358 kg landed with 67 kg of propellant).
+# The heat shield is the lower stage, flown first through entry. The backshell
+# rides with the parachute and goes when it is cut, so its mass is in the
+# parachute's. (The cruise stage, solar arrays and 79 kg, is let go before entry: it
+# rides on the mission stack only.) Sizes beyond the public figures are design
+# assumptions.
+name: Nezha-M
+description: >
+  InSight-class Mars lander: 608 kg entry vehicle with a 70-degree sphere-cone
+  heat shield, a supersonic disk-gap-band parachute and twelve pulsed 302 N
+  hydrazine descent thrusters on a three-legged lander.
+stages:
+  - name: heat_shield
+    length: 0.7
+    diameter: 2.65
+    structure_mass: 90
+    color: "#6d4c41"
+    # The centre of pressure of the 70-degree cone with its spherical nose sits
+    # ~0.6 D behind the shield's face; the stacked model puts the lander and the
+    # backshell (in the parachute's mass) above it, the centre of mass ~1.2 m up.
+    heat_shield: {cd: 1.65, cp_station: 1.6}
+    nose: blunt
+  - name: lander
+    length: 1.0
+    diameter: 1.56
+    structure_mass: 250
+    color: "#eceff1"
+    tanks: {type: hydrazine, mass: 67, capacity: 70, bottom: 0.3}
+    engines:
+      # Twelve pulse-modulated thrusters: the duty cycle throttles them (down to
+      # ~10 %) and, pulsed off-pulsed on across the ring, steers like a gimbal.
+      - {thrust_vac: 302, isp_vac: 222, exit_diameter: 0.06, mass: 0.6, length: 0.25, min_throttle: 0.1,
+         spool_tau: 0.05, gimbal_deg: 5, gimbal_rate_deg: 60, restarts: 50, propellant: hydrazine,
+         key: nz-mr107, analog: "MR-107N pulsed descent thruster", count: 12, layout: ring, ring_radius: 0.55,
+         mount_station: 0.15}
+    groups: {all: all}
+    legs: {count: 3, attach_station: 0.5, foot_station: -0.45, foot_radius: 1.35, azimuth_deg: 90,
+           mass: 8, deploy_time: 1.0, stroke: 0.25, friction: 0.6, drag_area: 0.05, max_load: 15000}
+    rcs: {type: hydrazine, thrust: 22, stations: [0.9], propellant_mass: 5, mass: 5}
+    # 11.8 m disk-gap-band, C_D ~0.6; mass: the canopy and the backshell (608 kg at
+    # entry: 358 kg lander, 90 kg heat shield, 160 kg backshell and canopy).
+    parachute: {cd_area: 66.0, mass: 160, inflation_time: 1.0, max_deploy_q: 900, max_deploy_mach: 2.1}
+    nose: blunt

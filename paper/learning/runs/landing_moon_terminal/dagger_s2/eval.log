@@ -1,0 +1,4 @@
+landing:moon_terminal learning/landing_moon_terminal/dagger_s2/run/best.pt seed 101: 15/16 (95 s)
+landing:moon_terminal learning/landing_moon_terminal/dagger_s2/run/best.pt seed 102: 14/16 (86 s)
+landing:moon_terminal learning/landing_moon_terminal/dagger_s2/run/best.pt seed 103: 12/16 (78 s)
+landing:moon_terminal learning/landing_moon_terminal/dagger_s2/run/best.pt total 41/48 = 0.854

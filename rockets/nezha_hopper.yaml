@@ -1,0 +1,19 @@
+# Nezha-Hop — a small vertical-landing test vehicle (a "rocket robot" for
+# first experiments): three throttleable small kerolox engines that can hover,
+# four legs, grid fins and cold-gas RCS. Design study.
+name: Nezha-Hop
+description: >
+  Small vertical take-off / vertical landing test vehicle: three 26 kN-class
+  kerolox engines (hover-capable at 50 % throttle), four legs, grid fins.
+stages:
+  - name: hopper
+    length: 14.0
+    diameter: 1.8
+    structure_mass: 1800
+    tanks: {type: kerolox, mass: 2500, bottom: 0.6, order: fuel_low}
+    engines:
+      - {type: nz-e1, count: 3, layout: ring, ring_radius: 0.45, mount_station: 0.8, restarts: 6}
+    legs: {count: 4, attach_station: 4.0, foot_station: -1.0, foot_radius: 3.5, mass: 60}
+    grid_fins: {count: 4, station: 13.2, span: 0.6, chord: 0.8, mass: 30}
+    rcs: {type: cold_gas_n2, thrust: 400, stations: [13.0], propellant_mass: 60, mass: 30}
+    nose: {shape: ogive, length: 2.0}

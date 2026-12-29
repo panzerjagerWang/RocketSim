@@ -1,0 +1,4 @@
+landing:moon_terminal seed 101: 16/16 {'success': 16} {'miss_m': 75.61, 'touchdown_speed': 1.03, 'prop_left_kg': 245.48, 'max_q_kpa': 0.0} (58 s)
+landing:moon_terminal seed 102: 16/16 {'success': 16} {'miss_m': 48.22, 'touchdown_speed': 1.01, 'prop_left_kg': 228.45, 'max_q_kpa': 0.0} (85 s)
+landing:moon_terminal seed 103: 16/16 {'success': 16} {'miss_m': 56.66, 'touchdown_speed': 1.11, 'prop_left_kg': 239.96, 'max_q_kpa': 0.0} (63 s)
+landing:moon_terminal total 48/48 = 1.000

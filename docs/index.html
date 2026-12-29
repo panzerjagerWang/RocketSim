@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RocketSim: A Batched Rocket Simulator for Learning Powered Flight From Launch to Tower Catch</title>
+<meta name="description" content="RocketSim describes a rocket as a robot and steps batches of six-degree-of-freedom rockets, from launch to tower catch.">
+<meta property="og:title" content="RocketSim: A Batched Rocket Simulator for Learning Powered Flight From Launch to Tower Catch">
+<meta property="og:description" content="RocketSim describes a rocket as a robot and steps batches of six-degree-of-freedom rockets, from launch to tower catch.">
+<meta property="og:image" content="https://panzerjagerwang.github.io/RocketSim/video/poster.jpg">
+<style>
+:root{--bg:#fbfbfa;--fg:#1c2430;--mut:#5b6675;--card:#fff;--line:#dfe3e8;--acc:#0b6e99;--acc2:#e8f3f8;--gcm:#c8553d;--warn:#fff4d6;--warnl:#e6c767}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151b;--fg:#e6eaef;--mut:#9aa6b4;--card:#171e26;--line:#2a3441;--acc:#6cc4ea;--acc2:#12303d;--gcm:#ef8a6f;--warn:#3a3118;--warnl:#7a6525}}
+:root[data-theme="dark"]{--bg:#10151b;--fg:#e6eaef;--mut:#9aa6b4;--card:#171e26;--line:#2a3441;--acc:#6cc4ea;--acc2:#12303d;--gcm:#ef8a6f;--warn:#3a3118;--warnl:#7a6525}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header{padding:48px 0 28px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.2;margin:0 0 12px}
+.authors{color:var(--mut);margin:0}
+.authors b{color:var(--fg);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btns a,.btns span{padding:8px 14px;border:1px solid var(--acc);color:var(--acc);border-radius:8px;text-decoration:none;font-weight:600;font-size:.95rem}
+.btns span{border-color:var(--line);color:var(--mut);font-weight:500}
+.btns a:hover{background:var(--acc2)}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:18px;overflow-x:auto;padding:10px 16px;white-space:nowrap}
+nav a{color:var(--mut);text-decoration:none;font-size:.92rem}
+nav a:hover{color:var(--acc)}
+section{padding:34px 0 6px}
+h2{font-size:1.4rem;margin:0 0 12px}
+h3{font-size:1.05rem;margin:22px 0 6px}
+figure{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+figure img{max-width:100%;height:auto;display:block;margin:0 auto;border-radius:4px}
+figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.stat b{display:block;font-size:1.7rem;color:var(--gcm);line-height:1.2}
+.stat span{color:var(--mut);font-size:.9rem}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);font-size:.93rem}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--acc2)}
+tr.ours td{font-weight:700;color:var(--gcm)}
+tr.grp td{background:var(--bg);font-weight:600;color:var(--mut);font-size:.88rem}
+.tblwrap{overflow-x:auto;margin:12px 0}
+.note{background:var(--warn);border:1px solid var(--warnl);border-radius:10px;padding:12px 14px;margin:16px 0}
+.eq{text-align:center;font-size:1.1rem;margin:14px 0;overflow-x:auto;white-space:nowrap;font-family:"Times New Roman",Times,serif}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.88rem}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+footer{padding:30px 0 50px;color:var(--mut);font-size:.9rem;border-top:1px solid var(--line);margin-top:34px}
+.theme{float:right;background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:4px 10px;cursor:pointer}
+.muted{color:var(--mut)}
+video{width:100%;border-radius:8px;background:#000}
+
+figure.narrow{max-width:720px;margin-left:auto;margin-right:auto}
+table.text th,table.text td{text-align:left}
+main a,footer a{color:var(--acc)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<button class="theme" id="theme" aria-label="Toggle theme">Theme</button>
+<h1>RocketSim: A Batched Rocket Simulator for Learning Powered Flight From Launch to Tower Catch</h1>
+<p class="authors">Jiaqing Wang<sup>&dagger;,*</sup>, Kaixuan Han<sup>&dagger;</sup>, Ruixuan Hu</p>
+<p class="authors" style="font-size:.9rem;margin-top:6px">State Key Laboratory of Submarine Geoscience, the Key Laboratory of Polar Ecosystem and Climate Change, Ministry of Education, Shanghai Key Laboratory of Polar Life and Environment Sciences, and the School of Oceanography, Shanghai Jiao Tong University, Shanghai 200240, China<br><sup>&dagger;</sup> Equal contribution. <sup>*</sup> Corresponding author: jiaqing.wang@sjtu.edu.cn</p>
+<div class="btns"><a href="paper/RocketSim.pdf">Paper (PDF)</a><a href="paper/RocketSim_supplement.pdf">Supplement</a><a href="https://github.com/panzerjagerWang/RocketSim">Code</a><a href="#video">Video</a><a href="#results">Results</a></div>
+</div></header>
+<nav><div class="wrap"><a href="#overview">Overview</a><a href="#video">Video</a><a href="#method">Simulator</a><a href="#results">Results</a><a href="#limits">Limitations</a><a href="#repro">Reproduce</a><a href="#citation">Citation</a></div></nav>
+<main class="wrap">
+<section id="overview"><h2>Abstract</h2>
+<p>Reusable rockets must fly themselves from the launch pad back to a landing pad or into the arms of a launch tower. However, learned landing controllers are trained in simplified environments written for each study because no shared learning environment models a rocket's engines, propellant and aerodynamics. Therefore, we propose RocketSim, a batched rocket simulator that describes a rocket as a robot. Its stages are links, its moving parts are joints, and its engines, thrusters and staging events are actuators. RocketSim steps batches of six-degree-of-freedom variable-mass rockets with engine transients, aerodynamics at any angle of attack, propellant slosh and bending. Its six missions come with reference autopilots, among them tower catches modeled on Starship flight 15. Calibrated on public telemetry, the simulated Falcon-9-class rocket matched the ascents of seven flights with a mean error of 4.3% in altitude and in speed. The reference autopilots caught 227 of 240 boosters and 1,037 of 1,040 ships in still air. On three landing tasks, two reinforcement learners trained from reward alone landed none of their 864 test episodes against 284 of 432 for interactive imitation. These results show that learning from reward alone did not land rockets within the tested budgets.</p>
+<div class="grid"><div class="stat"><b>4.3%</b><span>mean altitude and speed error over the ascents of seven Falcon 9 flights</span></div><div class="stat"><b>227 / 240</b><span>boosters caught by the reference autopilot in still air</span></div><div class="stat"><b>1,037 / 1,040</b><span>ships caught in still air, over five catch and entry presets</span></div><div class="stat"><b>0 / 864</b><span>landings of PPO and SAC, trained from reward alone</span></div><div class="stat"><b>284 / 432</b><span>landings of DAgger, which imitates the autopilot</span></div><div class="stat"><b>805 steps/s</b><span>booster landing on one CPU core, batch of 256</span></div></div>
+<figure class=narrow><img src="img/fig1.jpg" alt="A rocket is described as a robot and stepped in batches. RocketSim&#x27;s own viewers render the six missions from logge" loading="lazy"><figcaption>A rocket is described as a robot and stepped in batches. RocketSim's own viewers render the six missions from logged runs and a planned route. Arrows show thrust in orange, gravity in purple and the reaction thrusters in green. The planets of the route are enlarged. Planet maps from Solar System Scope (CC BY 4.0) and NASA Blue Marble.</figcaption></figure>
+</section>
+<section id="video"><h2>Video</h2><video controls preload="metadata" poster="video/poster.jpg"><source src="video/RocketSim_video.mp4" type="video/mp4"></video><p class="muted" style="font-size:.9rem">Narrated video, 3 min 43 s, with a synthetic voice and English subtitles.</p></section>
+<section id="method"><h2>Simulator</h2>
+<p>A rocket description lists stages as links, gimbals, grid fins, flaps and legs as joints, and engines, thrusters and staging events as actuators. One call steps a whole batch of variable-mass vehicles with a fourth-order Runge-Kutta step. The model covers engine transients, aerodynamics at any angle of attack, propellant slosh and bending, and it logs every force.</p>
+<div class="tblwrap"><table class=text><thead><tr><th>Mission</th><th>Example presets</th><th>Reference autopilot</th></tr></thead><tbody>
+<tr><td>Launch</td><td>Low Earth orbit, three cores, Starship flight 15</td><td>Gravity turn and closed-loop insertion</td></tr>
+<tr><td>Deployment</td><td>Six phased satellites, Starlink release</td><td>Phasing burns</td></tr>
+<tr><td>Recovery</td><td>Landing burn, drone ship, full return, tower catch</td><td>Landing-burn guidance with a lateral disturbance observer</td></tr>
+<tr><td>Landing</td><td>Moon with hazards, Mars, Titan, Ceres</td><td>Powered descent with parachute</td></tr>
+<tr><td>Route</td><td>Grand tour, TRAPPIST-1</td><td>Lambert search with gravity assists</td></tr>
+<tr><td>Belt</td><td>Main belt, noisy radar, Saturn ring</td><td>Privileged planner</td></tr>
+</tbody></table></div><figure><img src="img/fig3.jpg" alt="Simulator, benchmark task and reference autopilot, with the forces logged over the last 54 s of a ship catch. A policy r" loading="lazy"><figcaption>Simulator, benchmark task and reference autopilot, with the forces logged over the last 54 s of a ship catch. A policy replaces the autopilot along the dashed path, and the autopilot labels the states of the imitating learners.</figcaption></figure>
+</section>
+<section id="results"><h2>Results</h2>
+<h3>Agreement with flight data</h3>
+<p>The Falcon-9-class rocket was calibrated on one flight, with the pitch kick and the throttle fitted per orbit type. Its ascents matched the public telemetry of seven flights with a mean error of 4.3% in altitude and in speed from 20 to 140 s.</p>
+<figure class=narrow><img src="img/fig4.jpg" alt="(a) Altitude and (b) speed of the calibration flight against the simulated ascent. (c) Mean absolute errors of the seven" loading="lazy"><figcaption>(a) Altitude and (b) speed of the calibration flight against the simulated ascent. (c) Mean absolute errors of the seven flights. (d) Event times of the Starship-class presets minus those of Starship flight 15.</figcaption></figure><h3>Tower catches</h3>
+<p>In still air the reference autopilots caught 227 of 240 boosters and 1,037 of 1,040 ships. In a steady surface wind of up to 10 m/s with gusts, the ship's catch preset caught 190 of 240 episodes against 185 without the disturbance observer, and the booster caught 196 of 224 on unseen seeds against 192. Over five ship presets the observer won 14 paired episodes and lost one (exact McNemar test, p = 0.0010).</p>
+<figure><img src="img/fig5.jpg" alt="Tower catches path-traced by the RocketSim viewer from logged runs. (a) The booster 4 s before the catch. (b) The ship i" loading="lazy"><figcaption>Tower catches path-traced by the RocketSim viewer from logged runs. (a) The booster 4 s before the catch. (b) The ship in its belly-flop glide. (c) The flip on one engine. (d) The ship 5.7 s before the catch. The force arrows come from the same logged frames.</figcaption></figure><figure class=narrow><img src="img/fig6.jpg" alt="The ship lands on one engine a meter off its axis. An observer that takes the thrust along the body axis reads this offs" loading="lazy"><figcaption>The ship lands on one engine a meter off its axis. An observer that takes the thrust along the body axis reads this offset as a push. (a) Distance of the catch point from the arms' center. (b) Disturbance estimate.</figcaption></figure><h3>Learning track</h3>
+<p>Landings on the test seeds. The learners fly 144 episodes per task, 48 for each of three training seeds, and the autopilot rows fly 48.</p>
+<div class="tblwrap"><table><thead><tr><th>Method</th><th>Booster landing</th><th>Ship tower catch</th><th>Lunar landing</th></tr></thead><tbody>
+<tr><td>Reference autopilot (of 48)</td><td>48</td><td>48</td><td>48</td></tr>
+<tr><td>Autopilot through the action interface (of 48)</td><td>48</td><td>48</td><td>47</td></tr>
+<tr><td>PPO</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>SAC</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>TD3+BC</td><td>4</td><td>4</td><td>28</td></tr>
+<tr><td>DAgger</td><td>23</td><td>144</td><td>117</td></tr>
+<tr><td>DAgger then PPO</td><td>36</td><td>144</td><td>127</td></tr>
+</tbody></table></div><figure class=narrow><img src="img/fig7.jpg" alt="Validation success over 32 episodes on (a) booster landing, (b) ship tower catch and (c) lunar landing, with the mean an" loading="lazy"><figcaption>Validation success over 32 episodes on (a) booster landing, (b) ship tower catch and (c) lunar landing, with the mean and range of three training seeds. (d) Control steps per second on one CPU core against the batch size.</figcaption></figure>
+</section>
+<section id="limits"><h2>Limitations</h2>
+<ul>
+<li>RocketSim is one simulator. Its slosh, bending and high-incidence aerodynamic models have been checked against flight data only through the ascent telemetry and the flight 15 timeline.</li>
+<li>The Starship-class vehicles use published class-level values and labeled assumptions.</li>
+<li>The learning track covers three landing tasks with three training seeds each, and no learned policy has flown on hardware.</li>
+<li>Two tower collisions remain among 144 windy episodes of the ship's shallow entry.</li>
+<li>The catch condition does not test the roll angle of the vehicle about its body axis.</li>
+</ul>
+</section>
+<section id="repro"><h2>Reproduce</h2>
+<pre><code>git clone https://github.com/panzerjagerWang/RocketSim &amp;&amp; cd RocketSim
+pip install -e &quot;.[learn,web,test]&quot;
+./rocketsim.sh list                                                    # rockets, tasks and presets
+./rocketsim.sh run recovery --preset ship_catch --episodes 16 --envs 16 --seed 1 --record ship.json
+./rocketsim.sh web                                                     # viewer at http://127.0.0.1:8790
+python paper/scripts/catch_table.py                                    # tower-catch counts of the paper
+python paper/scripts/learning_table.py paper/learning/runs out.json    # learning table of the paper
+./rocketsim.sh test                                                    # test suite</code></pre>
+<p>Trained policies, run records and the flight data of the comparisons are in <a href="https://github.com/panzerjagerWang/RocketSim/tree/main/paper">paper/</a>. The simulator is under the BSD-3-Clause license.</p>
+</section>
+<section id="citation"><h2>Citation</h2>
+<pre><code>@misc{wang2026rocketsim,
+  title  = {RocketSim: A Batched Rocket Simulator for Learning Powered Flight From Launch to Tower Catch},
+  author = {Wang, Jiaqing and Han, Kaixuan and Hu, Ruixuan},
+  year   = {2026},
+  note   = {Preprint. https://panzerjagerwang.github.io/RocketSim/}
+}</code></pre>
+</section>
+</main>
+<footer><div class="wrap">Planet surface maps: Solar System Scope (<a href="https://www.solarsystemscope.com/textures">solarsystemscope.com/textures</a>), CC BY 4.0. Earth imagery: NASA Blue Marble. RocketSim is a research simulator and is not affiliated with SpaceX.</div></footer>
+<script>
+(function(){const r=document.documentElement,b=document.getElementById('theme');const s=localStorage.getItem('theme');if(s)r.dataset.theme=s;
+b.addEventListener('click',()=>{const d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=d?'light':'dark';localStorage.setItem('theme',r.dataset.theme);});})();
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RocketSim Catch</title>
+  <script type="importmap">
+  {"imports": {"three": "/static/vendor/three/build/three.module.js",
+               "three/addons/": "/static/vendor/three/examples/jsm/",
+               "three/examples/jsm/": "/static/vendor/three/examples/jsm/",
+               "three-mesh-bvh": "/static/vendor/three-mesh-bvh/src/index.js",
+               "three-gpu-pathtracer": "/static/vendor/three-gpu-pathtracer/src/index.js"}}
+  </script>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; color: #ccc; font-family: system-ui, sans-serif; }
+    #view { position: fixed; inset: 0; }
+    #view canvas { display: block; }
+    #msg { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 15px; letter-spacing: 0.15em; }
+  </style>
+</head>
+<body>
+<div id="view"></div>
+<div id="msg">LOADING…</div>
+<!-- Path-traced stills of tower catches (catch.js); the webcast, route, orbit and belt viewers are untouched. -->
+<script type="module" src="/static/catch.js"></script>
+</body>
+</html>

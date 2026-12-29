@@ -1,0 +1,4 @@
+recovery:terminal seed 101: 16/16 {'success': 16} {'miss_m': 2.07, 'touchdown_speed': 2.99, 'prop_left_kg': 2889.27, 'max_q_kpa': 10.52} (45 s)
+recovery:terminal seed 102: 16/16 {'success': 16} {'miss_m': 1.85, 'touchdown_speed': 2.84, 'prop_left_kg': 2819.91, 'max_q_kpa': 10.48} (31 s)
+recovery:terminal seed 103: 16/16 {'success': 16} {'miss_m': 1.79, 'touchdown_speed': 3.04, 'prop_left_kg': 2942.78, 'max_q_kpa': 10.21} (46 s)
+recovery:terminal total 48/48 = 1.000

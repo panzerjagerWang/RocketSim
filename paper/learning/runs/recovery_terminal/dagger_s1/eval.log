@@ -1,0 +1,4 @@
+recovery:terminal learning/recovery_terminal/dagger_s1/run/best.pt seed 101: 3/16 (72 s)
+recovery:terminal learning/recovery_terminal/dagger_s1/run/best.pt seed 102: 6/16 (55 s)
+recovery:terminal learning/recovery_terminal/dagger_s1/run/best.pt seed 103: 3/16 (59 s)
+recovery:terminal learning/recovery_terminal/dagger_s1/run/best.pt total 12/48 = 0.250

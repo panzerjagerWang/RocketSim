@@ -1,0 +1,7 @@
+seed 2: 16/16 caught; seconds from the entry interface (caught episodes, mean [min-max]):
+  transonic           1123 [1101-1157]    flight 15: 1128
+  subsonic            1143 [1120-1177]    flight 15: 1167
+  landing_burn        1301 [1270-1347]    flight 15: 1290
+  flip                1309 [1278-1355]    flight 15: 1292
+  engines_3_to_1      1314 [1282-1360]    flight 15: 1295-1301
+  catch               1337 [1307-1382]    flight 15: 1302

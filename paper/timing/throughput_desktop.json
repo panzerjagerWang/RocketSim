@@ -1,0 +1,143 @@
+{
+ "host": {
+  "node": "desktop",
+  "machine": "x86_64",
+  "python": "3.12.16",
+  "numpy": "2.3.1",
+  "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+  "cores": [
+   5
+  ],
+  "core_max_khz": 5582301
+ },
+ "tasks": {
+  "recovery:terminal": {
+   "1": {
+    "control_steps_per_s": 29.148863738099358,
+    "physics_steps_per_s": 145.74431869049678,
+    "decimation": 5,
+    "dt": 0.02
+   },
+   "4": {
+    "control_steps_per_s": 103.87916884181384,
+    "physics_steps_per_s": 519.3958442090692,
+    "decimation": 5,
+    "dt": 0.02
+   },
+   "16": {
+    "control_steps_per_s": 328.15685302832924,
+    "physics_steps_per_s": 1640.7842651416463,
+    "decimation": 5,
+    "dt": 0.02
+   },
+   "64": {
+    "control_steps_per_s": 600.9773947817217,
+    "physics_steps_per_s": 3004.886973908609,
+    "decimation": 5,
+    "dt": 0.02
+   },
+   "256": {
+    "control_steps_per_s": 805.4840840877954,
+    "physics_steps_per_s": 4027.4204204389766,
+    "decimation": 5,
+    "dt": 0.02
+   }
+  },
+  "recovery:ship_terminal": {
+   "1": {
+    "control_steps_per_s": 32.94996795309221,
+    "physics_steps_per_s": 164.74983976546108,
+    "decimation": 5,
+    "dt": 0.02
+   },
+   "4": {
+    "control_steps_per_s": 106.42733929835056,
+    "physics_steps_per_s": 532.1366964917528,
+    "decimation": 5,
+    "dt": 0.02
+   },
+   "16": {
+    "control_steps_per_s": 293.3322290211473,
+    "physics_steps_per_s": 1466.6611451057365,
+    "decimation": 5,
+    "dt": 0.02
+   },
+   "64": {
+    "control_steps_per_s": 561.1969512926992,
+    "physics_steps_per_s": 2805.984756463496,
+    "decimation": 5,
+    "dt": 0.02
+   },
+   "256": {
+    "control_steps_per_s": 721.4385852490348,
+    "physics_steps_per_s": 3607.192926245174,
+    "decimation": 5,
+    "dt": 0.02
+   }
+  },
+  "landing:moon_terminal": {
+   "1": {
+    "control_steps_per_s": 112.81502196799939,
+    "physics_steps_per_s": 225.63004393599877,
+    "decimation": 2,
+    "dt": 0.05
+   },
+   "4": {
+    "control_steps_per_s": 378.1987271762503,
+    "physics_steps_per_s": 756.3974543525006,
+    "decimation": 2,
+    "dt": 0.05
+   },
+   "16": {
+    "control_steps_per_s": 1218.335747228094,
+    "physics_steps_per_s": 2436.671494456188,
+    "decimation": 2,
+    "dt": 0.05
+   },
+   "64": {
+    "control_steps_per_s": 2804.436668282569,
+    "physics_steps_per_s": 5608.873336565138,
+    "decimation": 2,
+    "dt": 0.05
+   },
+   "256": {
+    "control_steps_per_s": 4703.625451785336,
+    "physics_steps_per_s": 9407.250903570672,
+    "decimation": 2,
+    "dt": 0.05
+   }
+  },
+  "launch:leo": {
+   "1": {
+    "control_steps_per_s": 37.691158944814454,
+    "physics_steps_per_s": 150.76463577925782,
+    "decimation": 4,
+    "dt": 0.05
+   },
+   "4": {
+    "control_steps_per_s": 125.04102409878942,
+    "physics_steps_per_s": 500.1640963951577,
+    "decimation": 4,
+    "dt": 0.05
+   },
+   "16": {
+    "control_steps_per_s": 342.8004938743273,
+    "physics_steps_per_s": 1371.2019754973091,
+    "decimation": 4,
+    "dt": 0.05
+   },
+   "64": {
+    "control_steps_per_s": 668.6436143156694,
+    "physics_steps_per_s": 2674.5744572626777,
+    "decimation": 4,
+    "dt": 0.05
+   },
+   "256": {
+    "control_steps_per_s": 877.0279759590904,
+    "physics_steps_per_s": 3508.1119038363618,
+    "decimation": 4,
+    "dt": 0.05
+   }
+  }
+ }
+}

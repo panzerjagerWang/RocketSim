@@ -1,0 +1,50 @@
+# Nezha-V — a Venus lander after Venera 13/14 (public figures: 1,644 kg entry
+# craft, 760 kg landed, parachutes released ~50 km up, about an hour of descent,
+# touchdown at 7-8 m/s on a ring-shaped landing platform). The heat shield is the
+# lower stage, flown first through entry and dropped under the parachute. The
+# lander is a ~1 m pressure vessel; it falls the last ~50 km ring first under its
+# aerobraking disk, here a ring of eight lattice vanes at the top (3.2 m^2: with
+# the body, C_D A ~ 3.5 m^2, a ~7.5 m/s fall in the 65 kg/m^3 surface air, and the
+# vanes' normal force well behind the centre of mass, as the disk's). Like the
+# real disk, stowed inside the aeroshell, the vanes meet the flow only once the
+# heat shield has gone. Sizes beyond the public figures are design
+# assumptions matched to the public descent times and touchdown speed.
+name: Nezha-V
+description: >
+  Venera-13-class lander: 1.64 t entry craft, heat shield dropped under a
+  parachute at ~60 km, canopy released at 50 km, free fall under an aerobraking
+  disk to a 7-8 m/s touchdown on a crushable landing ring.
+stages:
+  - name: heat_shield
+    length: 1.2
+    diameter: 2.4
+    structure_mass: 784
+    color: "#5d4037"
+    # The descent sphere's centre: in the real craft (the lander low inside the shell)
+    # ~0.3 m above the combined centre of mass; the stacked model puts the lander on
+    # top of the shield, so the centre of pressure is placed there explicitly.
+    heat_shield: {cd: 0.92, cp_station: 1.8}
+    nose: blunt
+  - name: lander
+    length: 1.9
+    diameter: 1.0
+    structure_mass: 658
+    # The heavy pressure sphere sits low in the landing ring, the light disk and
+    # antenna above it: the structure's mass centred 0.45 m up (spread over the
+    # lowest 0.9 m), the centre of mass ~1.05 m over the feet (45 deg to tip; uniform
+    # over the 1.9 m body it stood ~1.4 m over them, 37 deg).
+    structure_station: 0.45
+    color: "#cfd8dc"
+    # The landing ring as eight crushable feet around its rim, 2.1 m across, 0.6 m
+    # below the body (clear of the ground at the full stroke). Crushable: well
+    # damped (it hardly springs back), a long crush stroke, and stiff enough to stop
+    # the 7-8 m/s fall within it on two or three feet on a slab edge (~15 g).
+    # (The tipping, overloads and strikes that shaped these values were seen at the
+    # descent's 50 ms steps, where the stiff touchdown was numerically unstable; at
+    # the 5 ms the preset now takes near the ground (dt_ground) the probe lands at
+    # 6.9-7.4 m/s with 35-37 kN on a foot. The values stand as a plausible ring.)
+    legs: {count: 8, attach_station: 0.4, foot_station: -0.6, foot_radius: 1.05, azimuth_deg: 0, stiffness: 150000, damping_ratio: 0.6,
+           mass: 8.75, deploy_time: 0.2, stroke: 0.45, friction: 0.6, drag_area: 0.0, max_load: 150000}
+    parachute: {cd_area: 120.0, mass: 100, inflation_time: 3.0, max_deploy_q: 9000, max_deploy_mach: 1.0}
+    fins: [{kind: grid, count: 8, station: 1.75, span: 0.63, chord: 0.63, mass: 4, movable: false, stowed: true}]
+    nose: blunt

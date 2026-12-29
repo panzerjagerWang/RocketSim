@@ -1,0 +1,7 @@
+iridium8 in8_stage1.json 9600 0.11 leo_reusable
+bangabandhu1 Bangabandhu-1_analysed.json 3600 0.08 gto
+eshail2 Eshail_2_analysed.json 5300 0.08 gto
+telstar19v TelStar_v19_analysed.json 7076 0.06 gto
+gps3sv01 GPS_III_SV01_analysed.json 4400 0.0 gto
+saocom1a SAOCOM_1A_analysed.json 3000 0.16 sso
+ssoa SSO-A_analysed.json 4000 0.08 sso

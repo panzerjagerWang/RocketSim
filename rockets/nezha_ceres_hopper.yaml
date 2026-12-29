@@ -1,0 +1,29 @@
+# Nezha-C — a small robotic lander for low-gravity bodies (Ceres, Vesta, large
+# asteroids): a 3 kN deep-throttling bipropellant engine so that it can hover at
+# 0.3 m/s^2, three wide legs and cold-gas RCS (design study). Hovering at 0.28
+# m/s^2 the engine gives almost no gimbal torque, so attitude rests on the RCS:
+# 100 N thrusters (Apollo-LM-like 50 N/t) take a 40 deg tilt out in ~5 s; with
+# 25 N the lander touched down tilted and tipped in ~15 % of the landings.
+name: Nezha-C
+description: >
+  Low-gravity lander: 2 t robotic spacecraft with a 3 kN deep-throttling
+  bipropellant engine (5-100 %), three wide-stance legs and cold-gas RCS.
+stages:
+  - name: lander
+    length: 2.6
+    diameter: 2.2
+    structure_mass: 900
+    color: "#9e9e9e"
+    tanks: {type: hypergolic, mass: 600, capacity: 700, bottom: 0.5}
+    engines:
+      - {thrust_vac: 3000, isp_vac: 315, exit_diameter: 0.3, mass: 12, length: 0.6, min_throttle: 0.05,
+         spool_tau: 0.2, gimbal_deg: 6, gimbal_rate_deg: 20, restarts: 20, propellant: hypergolic,
+         key: nz-b3, analog: "deep-throttling bipropellant descent engine", mount_station: 0.6}
+    groups: {main: all}
+    legs: {count: 3, attach_station: 1.2, foot_station: -0.7, foot_radius: 2.2, azimuth_deg: 90,
+           mass: 20, deploy_time: 1.0, stroke: 0.3, friction: 0.5, drag_area: 0.1}
+    rcs: {type: cold_gas_n2, thrust: 100, stations: [2.3], propellant_mass: 60, mass: 25}
+    nose: blunt
+payload:
+  items:
+    - {name: instruments, mass: 400, length: 1.0, diameter: 1.8}

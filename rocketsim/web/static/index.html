@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RocketSim Workbench</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="importmap">
+  {"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+  </script>
+</head>
+<body>
+<header>
+  <div class="brand">RocketSim <span>火箭即机器人 · rockets as robots</span></div>
+  <div class="tabs">
+    <button data-tab="build" class="active">① 搭建火箭 Build</button>
+    <button data-tab="fly">② 执行任务 Fly</button>
+    <button data-tab="saved">③ 回放 Replay</button>
+  </div>
+</header>
+<main>
+  <section id="left">
+    <div class="panel" id="panel-build">
+      <details id="quick" open><summary>快速搭建 Quick builder（表单 → YAML）</summary>
+        <div class="row"><input id="qbName" value="My-Rocket" style="flex:1" title="rocket name">
+          <button id="qbAdd">+ 级 stage</button><button id="qbGen" class="primary">生成 Generate</button></div>
+        <div id="qbStages"></div>
+        <div class="row"><label style="align-self:center">载荷 payload kg</label><input id="qbPay" type="number" value="2000" style="width:90px">
+          <label style="align-self:center"><input id="qbFair" type="checkbox" checked> 整流罩 fairing</label></div>
+      </details>
+      <h3>火箭描述文件 Rocket description (YAML)</h3>
+      <div class="row">
+        <select id="rocketSel"></select>
+        <button id="loadBtn">载入 Load</button>
+        <button id="analyzeBtn" class="primary">分析并搭建 Analyze</button>
+      </div>
+      <textarea id="yaml" spellcheck="false"></textarea>
+      <div id="err" class="err"></div>
+      <h3>设计报告 Design report</h3>
+      <div id="report"></div>
+      <details><summary>零件目录 Parts catalogue</summary><div id="catalog"></div></details>
+    </div>
+    <div class="panel hidden" id="panel-fly">
+      <h3>任务 Mission</h3>
+      <div class="grid2">
+        <label>任务 Task</label><select id="taskSel"></select>
+        <label>预设 Preset</label><select id="presetSel"></select>
+        <label>火箭 Rocket</label><select id="flyRocket"><option value="preset">任务默认 preset default</option><option value="editor">编辑器中的火箭 from editor</option></select>
+        <label>策略 Policy</label><input id="policy" value="baseline" title="'baseline' or a PPO checkpoint path on the server">
+        <label>随机种子 Seed</label><input id="seed" type="number" value="0">
+      </div>
+      <button id="flyBtn" class="primary wide">起飞 Fly</button>
+      <div id="flyStatus" class="status"></div>
+      <h3>结果 Result</h3>
+      <div id="flyResult"></div>
+      <p class="hint">任务 1 起飞 launch · 2 在轨放卫星 deploy · 3 降落回收 recovery · 4 外星着陆 landing · 5 群星航线 route · 6 小行星带 belt</p>
+    </div>
+    <div class="panel hidden" id="panel-saved">
+      <h3>已保存的回合 Saved episodes</h3>
+      <div id="savedList"></div>
+    </div>
+  </section>
+  <section id="view">
+    <div id="canvasWrap"></div>
+    <div id="hud"></div>
+    <div id="player">
+      <button id="playBtn">▶</button>
+      <input id="timeSlider" type="range" min="0" max="1000" value="0">
+      <select id="speedSel"><option>1</option><option selected>5</option><option>20</option><option>100</option><option>1000</option></select>
+      <span id="timeLbl">t = 0 s</span>
+      <select id="camSel"><option value="chase">跟随 chase</option><option value="free">自由 free</option></select>
+    </div>
+    <div id="nothree" class="hidden">3-D view needs the three.js CDN (cdn.jsdelivr.net). The builder and the reports still work.</div>
+  </section>
+</main>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

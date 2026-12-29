@@ -1,0 +1,52 @@
+# Nezha-9R in its expendable form (no legs or grid fins on the booster) carrying a
+# lunar lander of the Chang'e-3 class (public figures: 3,780 kg at launch with a
+# 140 kg rover, a 7.5 kN variable-thrust engine throttling down to 1.5 kN, about
+# 2.5 t of bipropellant for lunar orbit insertion, descent orbit and powered
+# descent; four legs). The upper stage puts the stack in a parking orbit and
+# restarts for trans-lunar injection; the lander does everything after. Lander
+# dimensions, leg geometry and RCS sizes are design assumptions.
+name: Nezha-9R / Lunar lander
+description: >
+  Expendable two-stage kerolox launcher with a Chang'e-3-class lander: parking
+  orbit, trans-lunar injection by the upper stage, then lunar orbit insertion,
+  descent orbit and powered descent on the lander's 7.5 kN throttleable engine.
+stages:
+  - name: booster
+    length: 41.2
+    diameter: 3.66
+    structure_mass: 16000
+    color: "#eceff1"
+    tanks: {type: kerolox_densified, mass: 428000, bottom: 1.0, order: fuel_low}
+    engines:
+      - {type: nz-k1, count: 9, layout: center_ring, ring_radius: 1.25, mount_station: 1.6, gimbal: all}
+    groups: {all: all}
+    rcs: {type: cold_gas_n2, thrust: 3000, stations: [38.5], propellant_mass: 300, mass: 150}
+  - name: upper
+    length: 13.8
+    diameter: 3.66
+    structure_mass: 3430
+    color: "#f5f5f5"
+    tanks: {type: kerolox_densified, mass: 116000, bottom: 0.5, order: fuel_low}
+    engines:
+      - {type: nz-k1v, count: 1, mount_station: 1.0}
+    groups: {all: all}
+    rcs: {type: cold_gas_n2, thrust: 400, stations: [13.0], propellant_mass: 150, mass: 80}
+  - name: lander
+    length: 2.6
+    diameter: 3.4
+    structure_mass: 920
+    color: "#d4af37"
+    tanks: {type: hypergolic, mass: 2560, capacity: 2600, bottom: 0.7}
+    engines:
+      - {thrust_vac: 7500, isp_vac: 316, exit_diameter: 0.45, mass: 30, length: 0.9, min_throttle: 0.2,
+         spool_tau: 0.2, gimbal_deg: 4, gimbal_rate_deg: 20, restarts: 12, propellant: hypergolic,
+         key: nz-l75, analog: "Chang'e-3 7.5 kN variable-thrust engine", mount_station: 0.9}
+    groups: {all: all}
+    legs: {count: 4, attach_station: 1.8, foot_station: -1.0, foot_radius: 2.4, azimuth_deg: 45,
+           mass: 20, deploy_time: 2.0, stroke: 0.4, friction: 0.7, drag_area: 0.0}
+    rcs: {type: hypergolic, thrust: 150, stations: [2.3], propellant_mass: 80, mass: 40}
+payload:
+  adapter_mass: 60
+  fairing: {length: 6.5, diameter: 5.2, mass: 1900, nose_fraction: 0.5, shape: ogive}
+  items:
+    - {name: rover, mass: 140, length: 1.5, diameter: 1.0}

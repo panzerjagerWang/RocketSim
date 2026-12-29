@@ -1,0 +1,4 @@
+recovery:ship_terminal learning/recovery_ship_terminal/td3bc_s2/run/best.pt seed 101: 1/16 (24 s)
+recovery:ship_terminal learning/recovery_ship_terminal/td3bc_s2/run/best.pt seed 102: 2/16 (21 s)
+recovery:ship_terminal learning/recovery_ship_terminal/td3bc_s2/run/best.pt seed 103: 0/16 (22 s)
+recovery:ship_terminal learning/recovery_ship_terminal/td3bc_s2/run/best.pt total 3/48 = 0.062

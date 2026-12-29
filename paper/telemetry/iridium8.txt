@@ -1,0 +1,10 @@
+payload 9600 kg, preset leo_reusable; Falcon 9 max-Q T+nan s, MECO T+? s; model max-Q T+62 s
+  T+ s  F9 alt km    model  F9 v km/h    model
+    20        0.8      0.8        289      286
+    40        3.6      3.4        719      681
+    60        9.0      8.4       1236     1171
+    80       16.8     16.0       1858     1799
+   100       27.5     26.8       2782     2774
+   120       41.6     41.9       4076     4133
+   140       58.7     62.2       5834     5968
+{"alt_err": 0.04022133500666393, "speed_err": 0.02657233340090007, "maxq_real": NaN, "maxq_model": 62.39999999999852}

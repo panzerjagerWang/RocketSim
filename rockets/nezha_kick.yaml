@@ -1,0 +1,22 @@
+# Nezha-K — orbital transfer vehicle ("kick stage") that carries a stack of
+# small satellites from the parking orbit to their slots: a restartable
+# Aestus-class hypergolic engine, hydrazine RCS and a six-satellite dispenser.
+# Sizing is a Nezha design assumption.
+name: Nezha-K
+description: >
+  Restartable orbital transfer vehicle with six 260 kg satellites on a dispenser:
+  29.6 kN hypergolic engine (20 ignitions), hydrazine RCS, 3 t of propellant.
+stages:
+  - name: otv
+    length: 3.0
+    diameter: 2.6
+    structure_mass: 650
+    color: "#b0bec5"
+    tanks: {type: hypergolic, mass: 3000, bottom: 0.4}
+    engines:
+      - {type: nz-a1, count: 1, mount_station: 0.6, restarts: 20, min_throttle: 0.6}
+    rcs: {type: hydrazine, thrust: 220, stations: [2.7, 0.4], propellant_mass: 80, mass: 40}
+payload:
+  adapter_mass: 120
+  items:
+    - {name: sat, mass: 260, count: 6, length: 0.9, diameter: 1.6}

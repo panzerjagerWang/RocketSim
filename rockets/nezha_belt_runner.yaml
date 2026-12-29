@@ -1,0 +1,21 @@
+# Nezha-BR — agile deep-space craft for asteroid-field traverses: a short stack
+# with a gimbaled 45 kN hypergolic engine and a strong hot-gas RCS that can
+# translate sideways without turning (design study).
+name: Nezha-BR
+description: >
+  Agile 9 t asteroid-field runner: 45 kN gimbaled hypergolic main engine
+  (0.5 g), 2 kN-class hydrazine RCS quads fore and aft for direct sideways
+  translation, 12 m long.
+stages:
+  - name: runner
+    length: 12.0
+    diameter: 3.0
+    structure_mass: 4200
+    color: "#90a4ae"
+    tanks: {type: hypergolic, mass: 4200, bottom: 0.6}
+    engines:
+      - {thrust_vac: 45000, isp_vac: 320, exit_diameter: 0.9, mass: 120, length: 1.4, min_throttle: 0.3,
+         spool_tau: 0.2, gimbal_deg: 8, gimbal_rate_deg: 30, restarts: 50, propellant: hypergolic,
+         key: nz-hg45, analog: "45 kN restartable bipropellant engine", mount_station: 1.2}
+    rcs: {type: hydrazine, thrust: 2000, stations: [11.0, 1.5], propellant_mass: 400, mass: 150}
+    nose: {shape: ogive, length: 3.0}

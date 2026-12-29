@@ -1,0 +1,4 @@
+landing:moon_terminal learning/landing_moon_terminal/td3bc_s0/run/best.pt seed 101: 10/16 (69 s)
+landing:moon_terminal learning/landing_moon_terminal/td3bc_s0/run/best.pt seed 102: 0/16 (49 s)
+landing:moon_terminal learning/landing_moon_terminal/td3bc_s0/run/best.pt seed 103: 0/16 (53 s)
+landing:moon_terminal learning/landing_moon_terminal/td3bc_s0/run/best.pt total 10/48 = 0.208

@@ -1,0 +1,28 @@
+# Nezha-P — interplanetary probe stack that starts in a low parking orbit
+# (delivered by a heavy launcher): a hydrolox kick stage for departure and a
+# hypergolic spacecraft for deep-space and capture manoeuvres.
+name: Nezha-P
+description: >
+  Deep-space stack: RL10-class hydrolox kick stage (departure burn) plus a
+  bipropellant spacecraft with an Aestus-class engine for mid-course, flyby and
+  capture burns; 1 t science payload.
+stages:
+  - name: kick
+    length: 9.0
+    diameter: 4.0
+    structure_mass: 2100
+    tanks: {type: hydrolox, mass: 20000, bottom: 0.6}
+    engines:
+      - {type: nz-h1v, count: 1, mount_station: 1.0}
+    rcs: {type: hydrazine, thrust: 440, stations: [8.5], propellant_mass: 120, mass: 60}
+  - name: spacecraft
+    length: 3.5
+    diameter: 3.0
+    structure_mass: 1250
+    tanks: {type: hypergolic, mass: 4200, bottom: 0.4}
+    engines:
+      - {type: nz-a1, count: 1, mount_station: 0.8}
+    rcs: {type: hydrazine, thrust: 22, stations: [3.2], propellant_mass: 80, mass: 40}
+payload:
+  items:
+    - {name: science, mass: 1000, length: 1.5, diameter: 2.5}

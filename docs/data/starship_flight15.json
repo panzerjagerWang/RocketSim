@@ -1,0 +1,34 @@
+{
+  "flight": "Starship flight 15 (Starlink Group 31-2)",
+  "source": "https://en.wikipedia.org/wiki/Starship_flight_15 (read 2026-11-15); SpaceX webcast timeline as tabulated there",
+  "liftoff_utc": "2026-11-13T22:47:36Z",
+  "site": {"name": "Starbase OLP-2", "lat_deg": 25.9967, "lon_deg": -97.1543},
+  "vehicles": {"booster": "Super Heavy B22 (Block 3), 33 Raptor 3", "ship": "Ship 42 (Block 3), 3 Raptor 3 + 3 Raptor 3 Vacuum"},
+  "orbit": {"perigee_km": 276, "apogee_km": 278, "inclination_deg": 30.5},
+  "payload": {"starlink_v3": 26, "deploy_start_s": 2101, "deploy_end_s": 4660},
+  "events_s": {
+    "throttle_down_max_q": 58,
+    "booster_meco": 139,
+    "hot_staging": 141,
+    "boostback_start": 146,
+    "boostback_end": 182,
+    "booster_landing_burn_start": 370,
+    "booster_landing_burn_end": 395,
+    "ship_seco": 489,
+    "orbit_insertion_burn_start": 1570,
+    "orbit_insertion_burn_end": 1590,
+    "deorbit_burn_start": 77757,
+    "deorbit_burn_end": 77767,
+    "ship_entry": 79846,
+    "ship_transonic": 80974,
+    "ship_subsonic": 81013,
+    "ship_landing_burn_start": 81136,
+    "ship_flip": 81138,
+    "ship_engines_3_to_1": [81141, 81147],
+    "ship_catch": 81148
+  },
+  "outcomes": {
+    "booster": "catch aborted by the booster's guidance (boostback engine underperformance, low propellant); catch simulated offshore, structural failure before water impact, flight termination",
+    "ship": "caught by the OLP-2 tower arms after 22 h 32 min 32 s, about 14 orbits"
+  }
+}

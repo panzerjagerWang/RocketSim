@@ -1,0 +1,61 @@
+# Nezha-Starship — Starship-Block-3-class two-stage launcher, both stages caught
+# by the launch tower. Public class figures: 9 m diameter, 72.3 m booster with
+# 3650 t of subcooled methalox and 33 Raptor-3-class engines (3 + 10 gimbaled,
+# 20 fixed), three grid fins at 90/90/180 deg, 52.1 m ship with 3 sea-level and
+# 3 vacuum engines and four flaps, hot staging; booster dry 275 t (Block 1/2 figure).
+# The ship's dry mass and 1600 t load, fin and flap sizes and the 2 t satellites
+# are Nezha assumptions.
+name: Nezha-Starship
+description: >
+  Starship-class fully reusable launcher: a 33-engine methalox booster that flies
+  back to the launch tower and a ship that reaches orbit, releases a stack of
+  satellites from its payload bay, re-enters belly first and is caught by the tower.
+stages:
+  - name: booster
+    length: 72.3
+    diameter: 9.0
+    # Dry 275 t with engines, fins and RCS: the published Block 1/2 figure (no Block 3
+    # figure is published). Lighter, three engines at minimum thrust outweigh the
+    # empty booster before it reaches the tower's arms.
+    structure_mass: 213000
+    color: "#c0c4c8"
+    tanks: {type: methalox_densified, mass: 3650000, bottom: 2.5}
+    engines:
+      - {type: nz-m3, count: 3, layout: ring, ring_radius: 1.0, azimuth_deg: 90, mount_station: 2.2, gimbal: all}
+      - {type: nz-m3, count: 10, layout: ring, ring_radius: 2.65, mount_station: 2.2, gimbal: all}
+      - {type: nz-m3, count: 20, layout: ring, ring_radius: 4.15, mount_station: 2.2, gimbal: none}
+    # Channel 0 all engines, 1 the 13 gimbaled ones (boostback, start of the landing
+    # burn), 2 the centre three (end of the landing burn), 3 two of them (a light booster
+    # whose three at minimum thrust outweigh it in the last metres).
+    groups: {all: all, inner: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], center: [0, 1, 2], two: [0, 1]}
+    grid_fins: {azimuths_deg: [90, 180, 270], station: 62.0, span: 4.4, chord: 3.6, mass: 3500,
+                max_deflection_deg: 20, rate_deg_s: 40}
+    # Cold-gas thrusters fed by the tanks' ullage gas: the 20 t of gas is an assumption.
+    rcs: {type: cold_gas_n2, thrust: 30000, stations: [68.0], propellant_mass: 20000, mass: 1000}
+  - name: ship
+    length: 52.1
+    diameter: 9.0
+    structure_mass: 110000
+    color: "#c0c4c8"
+    tanks: {type: methalox_densified, mass: 1600000, bottom: 5.0}
+    engines:
+      - {type: nz-m3, count: 3, layout: ring, ring_radius: 1.0, azimuth_deg: 60, mount_station: 4.0, gimbal: all}
+      - {type: nz-m3v, count: 3, layout: ring, ring_radius: 3.0, mount_station: 5.0, gimbal: none}
+    # Shared channels: 0 all six, 1 the three sea-level engines, 2 one of them;
+    # channel 3 two of them (landing burn 3 -> 2 -> 1).
+    groups: {all: all, inner: [0, 1, 2], center: [0], two: [0, 1]}
+    fins:
+      - {kind: flap, count: 2, station: 8.0, span: 4.0, chord: 12.0, azimuths_deg: [90, 270], mass: 3000,
+         max_deflection_deg: 45, rate_deg_s: 20}
+      - {kind: flap, count: 2, station: 42.0, span: 3.0, chord: 8.0, azimuths_deg: [90, 270], mass: 2000,
+         max_deflection_deg: 45, rate_deg_s: 20}
+    rcs: {type: methalox_hot_gas, thrust: 40000, stations: [46.0, 8.0], propellant_mass: 3000, mass: 800}
+    nose: {shape: ogive, length: 12.0}
+# Starlink V3-class satellites stacked in the ship's bay, pushed out sideways
+# through the dispenser's slot one at a time (flight 15: 26 over 42 minutes).
+payload:
+  bay_station: 36.0
+  eject_speed: 0.5
+  eject_axis: y
+  items:
+    - {name: sat, count: 26, mass: 2000, length: 0.3, diameter: 7.0}

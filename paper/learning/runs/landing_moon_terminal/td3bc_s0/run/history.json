@@ -1,0 +1,62 @@
+[
+ {
+  "steps": 500000,
+  "episodes": 32,
+  "success_rate": 0.4375,
+  "mean_return": 27.73904948975219,
+  "outcomes": {
+   "running": 0,
+   "success": 14,
+   "crash": 0,
+   "timeout": 7,
+   "splashdown": 0,
+   "tipped": 8,
+   "leg_overload": 2,
+   "out_of_bounds": 0,
+   "breakup": 0,
+   "off_target": 1,
+   "overheat": 0,
+   "diverted": 0
+  },
+  "mean_length": 1053.0625,
+  "mean_max_leg_load_kN": 295.1878313529529,
+  "mean_max_q_kpa": 0.0,
+  "mean_miss_m": 779.5059530805875,
+  "mean_prop_left_kg": 290.3470471403124,
+  "mean_tilt_deg": 46.057042517888405,
+  "mean_time_s": 105.30624999999763,
+  "mean_touchdown_lateral": 8.020777917816936,
+  "mean_touchdown_speed": 18.691926806443465,
+  "mean_touchdown_vz": 16.50611405807401
+ },
+ {
+  "steps": 1000000,
+  "episodes": 32,
+  "success_rate": 0.28125,
+  "mean_return": 1.4056944296207377,
+  "outcomes": {
+   "running": 0,
+   "success": 9,
+   "crash": 0,
+   "timeout": 2,
+   "splashdown": 0,
+   "tipped": 18,
+   "leg_overload": 3,
+   "out_of_bounds": 0,
+   "breakup": 0,
+   "off_target": 0,
+   "overheat": 0,
+   "diverted": 0
+  },
+  "mean_length": 717.53125,
+  "mean_max_leg_load_kN": 700.0593580710772,
+  "mean_max_q_kpa": 0.0,
+  "mean_miss_m": 209.18683376506016,
+  "mean_prop_left_kg": 483.16668610606797,
+  "mean_tilt_deg": 62.8349782359539,
+  "mean_time_s": 71.75312499999859,
+  "mean_touchdown_lateral": 15.29986617890418,
+  "mean_touchdown_speed": 41.04684231405657,
+  "mean_touchdown_vz": 37.5899347309247
+ }
+]

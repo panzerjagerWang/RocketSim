@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "RocketSim: A Batched Rocket Simulator for Learning Powered Flight From Launch to Tower Catch"
+type: software
+license: BSD-3-Clause
+authors:
+  - family-names: "Wang"
+    given-names: "Jiaqing"
+    affiliation: "Shanghai Jiao Tong University"
+  - family-names: "Han"
+    given-names: "Kaixuan"
+    affiliation: "Shanghai Jiao Tong University"
+  - family-names: "Hu"
+    given-names: "Ruixuan"
+    affiliation: "Shanghai Jiao Tong University"
+version: "1.0.0"
+date-released: "2026-12-29"
+repository-code: "https://github.com/panzerjagerWang/RocketSim"
+url: "https://panzerjagerwang.github.io/RocketSim/"

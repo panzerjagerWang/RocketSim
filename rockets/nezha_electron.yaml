@@ -1,0 +1,28 @@
+# Nezha-E — small-satellite launcher (Electron-class public figures, rounded).
+name: Nezha-E
+description: >
+  Two-stage 1.2 m kerolox small launcher (Electron-class figures): nine small
+  sea-level engines, one vacuum engine, 300 kg-class payload.
+stages:
+  - name: first
+    length: 12.1
+    diameter: 1.2
+    structure_mass: 650
+    tanks: {type: kerolox, mass: 9250, bottom: 0.5, order: fuel_low}
+    engines:
+      - {type: nz-e1, count: 9, layout: center_ring, ring_radius: 0.4, mount_station: 0.6, gimbal: all}
+    groups: {all: all}
+    fins: [{kind: planar, count: 4, station: 1.0, span: 0.25, chord: 0.6, mass: 5, movable: false}]
+  - name: second
+    length: 2.8
+    diameter: 1.2
+    structure_mass: 180
+    tanks: {type: kerolox, mass: 2150, bottom: 0.3, order: fuel_low}
+    engines:
+      - {type: nz-e1v, count: 1, mount_station: 0.5}
+    rcs: {type: cold_gas_n2, thrust: 50, stations: [2.5], propellant_mass: 10, mass: 10}
+payload:
+  adapter_mass: 20
+  fairing: {length: 2.5, diameter: 1.2, mass: 50, nose_fraction: 0.5, shape: ogive}
+  items:
+    - {name: cubesat_dispenser, mass: 200, length: 1.0, diameter: 1.0}

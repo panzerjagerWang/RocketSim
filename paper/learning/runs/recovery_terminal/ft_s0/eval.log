@@ -1,0 +1,4 @@
+recovery:terminal learning/recovery_terminal/ft_s0/run/best.pt seed 101: 2/16 (68 s)
+recovery:terminal learning/recovery_terminal/ft_s0/run/best.pt seed 102: 1/16 (54 s)
+recovery:terminal learning/recovery_terminal/ft_s0/run/best.pt seed 103: 6/16 (52 s)
+recovery:terminal learning/recovery_terminal/ft_s0/run/best.pt total 9/48 = 0.188

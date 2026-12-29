@@ -1,0 +1,76 @@
+{
+ "host": {
+  "node": "Orin NX",
+  "machine": "aarch64",
+  "python": "3.10.12",
+  "numpy": "2.2.6",
+  "cpu": "ARMv8 Processor rev 1 (v8l)",
+  "board": "NVIDIA Jetson Orin NX Engineering Reference Developer Kit Super",
+  "power_mode": "MAXN_SUPER",
+  "cores": [
+   7
+  ],
+  "core_max_khz": 1984000,
+  "other_load_at_start": "none above 20 % of a core"
+ },
+ "taskset": "pid 17184's current affinity mask: 80",
+ "tasks": {
+  "recovery:terminal": {
+   "flights": 4,
+   "pilot": {
+    "n": 4625,
+    "median_ms": 10.476308,
+    "p99_ms": 11.887998,
+    "max_ms": 13.472909,
+    "over_period": 0.0,
+    "period_ms": 20.0
+   },
+   "policy": {
+    "n": 927,
+    "median_ms": 0.118054,
+    "p99_ms": 0.137383,
+    "max_ms": 0.150888,
+    "over_period": 0.0,
+    "period_ms": 100.0
+   }
+  },
+  "recovery:ship_terminal": {
+   "flights": 4,
+   "pilot": {
+    "n": 4410,
+    "median_ms": 12.35161,
+    "p99_ms": 13.888712,
+    "max_ms": 15.43775,
+    "over_period": 0.0,
+    "period_ms": 20.0
+   },
+   "policy": {
+    "n": 884,
+    "median_ms": 0.115462,
+    "p99_ms": 0.135047,
+    "max_ms": 0.152136,
+    "over_period": 0.0,
+    "period_ms": 100.0
+   }
+  },
+  "landing:moon_terminal": {
+   "flights": 4,
+   "pilot": {
+    "n": 8037,
+    "median_ms": 2.20165,
+    "p99_ms": 2.438302,
+    "max_ms": 221.390448,
+    "over_period": 0.0004976981460744059,
+    "period_ms": 50.0
+   },
+   "policy": {
+    "n": 4019,
+    "median_ms": 0.111494,
+    "p99_ms": 0.132071,
+    "max_ms": 0.147272,
+    "over_period": 0.0,
+    "period_ms": 100.0
+   }
+  }
+ }
+}

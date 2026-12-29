@@ -1,0 +1,47 @@
+# Nezha-9H — heavy-lift variant: the Nezha-9R core with two side boosters
+# (Falcon-Heavy-class layout; figures rounded, side-booster separation from
+# configuration 0 to 1, each booster with legs and grid fins).
+name: Nezha-9H
+description: >
+  Three-core heavy launcher: two side boosters strapped to a Nezha-9R core, a
+  vacuum upper stage and a 5.2 m fairing. 27 sea-level engines at lift-off.
+stages:
+  - name: core
+    length: 41.2
+    diameter: 3.66
+    structure_mass: 19500
+    tanks: {type: kerolox, mass: 395700, bottom: 1.0, order: fuel_low}
+    engines:
+      - {type: nz-k1, count: 9, layout: center_ring, ring_radius: 1.25, mount_station: 1.6, gimbal: all}
+    groups: {all: all, three: [0, 1, 5], center: [0]}
+    grid_fins: {count: 4, station: 40.0, span: 1.2, chord: 1.5, azimuth_deg: 45, mass: 300}
+    legs: {count: 4, attach_station: 10.0, foot_station: -1.5, foot_radius: 8.5, azimuth_deg: 45, mass: 525}
+    rcs: {type: cold_gas_n2, thrust: 3000, stations: [38.5], propellant_mass: 500, mass: 200}
+  - name: side
+    mount: side
+    count: 2
+    azimuth_deg: 90
+    length: 44.0
+    diameter: 3.66
+    structure_mass: 18500
+    tanks: {type: kerolox, mass: 395700, bottom: 1.0, order: fuel_low}
+    engines:
+      - {type: nz-k1, count: 9, layout: center_ring, ring_radius: 1.25, mount_station: 1.6, gimbal: all}
+    # Own throttle channel (3) so the core can throttle down while the sides burn.
+    groups: {side: all}
+    nose: {shape: ogive, length: 5.0}
+    grid_fins: {count: 4, station: 37.0, span: 1.2, chord: 1.5, azimuth_deg: 45, mass: 300}
+    legs: {count: 4, attach_station: 10.0, foot_station: -1.5, foot_radius: 8.5, azimuth_deg: 45, mass: 525}
+  - name: upper
+    length: 13.8
+    diameter: 3.66
+    structure_mass: 3430
+    tanks: {type: kerolox, mass: 107500, bottom: 0.5, order: fuel_low}
+    engines:
+      - {type: nz-k1v, count: 1, mount_station: 1.0}
+    rcs: {type: cold_gas_n2, thrust: 400, stations: [13.0], propellant_mass: 150, mass: 80}
+payload:
+  adapter_mass: 150
+  fairing: {length: 13.1, diameter: 5.2, mass: 1900, nose_fraction: 0.45, shape: ogive}
+  items:
+    - {name: heavy_payload, mass: 25000, length: 6.0, diameter: 4.5}

@@ -1,0 +1,61 @@
+# Nezha-9R in its expendable form carrying a Mars lander of the InSight class
+# (rockets/nezha_mars_lander.yaml: 608 kg entry vehicle) on its cruise stage
+# (79 kg of solar arrays and avionics, no propulsion: the lander's thrusters fly
+# the corrections, as InSight's did). The upper stage puts the stack in a
+# parking orbit and restarts for trans-Mars injection (C3 ~9 km^2/s^2,
+# ~3.6 km/s from 200 km). Booster and upper stage as nezha_lunar_mission.yaml.
+name: Nezha-9R / Mars lander
+description: >
+  Expendable two-stage kerolox launcher with an InSight-class Mars lander:
+  parking orbit, trans-Mars injection by the upper stage, a ten-month cruise,
+  then an unguided entry, a supersonic parachute and a powered touchdown.
+stages:
+  - name: booster
+    length: 41.2
+    diameter: 3.66
+    structure_mass: 16000
+    color: "#eceff1"
+    tanks: {type: kerolox_densified, mass: 428000, bottom: 1.0, order: fuel_low}
+    engines:
+      - {type: nz-k1, count: 9, layout: center_ring, ring_radius: 1.25, mount_station: 1.6, gimbal: all}
+    groups: {all: all}
+    rcs: {type: cold_gas_n2, thrust: 3000, stations: [38.5], propellant_mass: 300, mass: 150}
+  - name: upper
+    length: 13.8
+    diameter: 3.66
+    structure_mass: 3470            # with the payload adapter, which stays on the stage
+    color: "#f5f5f5"
+    tanks: {type: kerolox_densified, mass: 116000, bottom: 0.5, order: fuel_low}
+    engines:
+      - {type: nz-k1v, count: 1, mount_station: 1.0}
+    groups: {all: all}
+    rcs: {type: cold_gas_n2, thrust: 400, stations: [13.0], propellant_mass: 150, mass: 80}
+  - name: heat_shield
+    length: 0.7
+    diameter: 2.65
+    structure_mass: 90
+    color: "#6d4c41"
+    heat_shield: {cd: 1.65, cp_station: 1.6}
+    nose: blunt
+  - name: lander
+    length: 1.0
+    diameter: 1.56
+    structure_mass: 250
+    color: "#eceff1"
+    tanks: {type: hydrazine, mass: 67, capacity: 70, bottom: 0.3}
+    engines:
+      - {thrust_vac: 302, isp_vac: 222, exit_diameter: 0.06, mass: 0.6, length: 0.25, min_throttle: 0.1,
+         spool_tau: 0.05, gimbal_deg: 5, gimbal_rate_deg: 60, restarts: 50, propellant: hydrazine,
+         key: nz-mr107, analog: "MR-107N pulsed descent thruster", count: 12, layout: ring, ring_radius: 0.55,
+         mount_station: 0.15}
+    groups: {all: all}
+    legs: {count: 3, attach_station: 0.5, foot_station: -0.45, foot_radius: 1.35, azimuth_deg: 90,
+           mass: 8, deploy_time: 1.0, stroke: 0.25, friction: 0.6, drag_area: 0.05, max_load: 15000}
+    rcs: {type: hydrazine, thrust: 22, stations: [0.9], propellant_mass: 5, mass: 5}
+    parachute: {cd_area: 66.0, mass: 160, inflation_time: 1.0, max_deploy_q: 900, max_deploy_mach: 2.1}
+    nose: blunt
+payload:
+  adapter_mass: 0
+  fairing: {length: 5.5, diameter: 4.2, mass: 1300, nose_fraction: 0.5, shape: ogive}
+  items:
+    - {name: cruise_stage, mass: 79, length: 0.4, diameter: 2.6}

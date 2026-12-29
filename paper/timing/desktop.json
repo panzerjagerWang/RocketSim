@@ -1,0 +1,73 @@
+{
+ "host": {
+  "node": "desktop",
+  "machine": "x86_64",
+  "python": "3.12.16",
+  "numpy": "2.3.1",
+  "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+  "cores": [
+   3
+  ],
+  "core_max_khz": 5582301
+ },
+ "taskset": "pid 232072's current affinity mask: 8",
+ "tasks": {
+  "recovery:terminal": {
+   "flights": 4,
+   "pilot": {
+    "n": 4625,
+    "median_ms": 2.398037,
+    "p99_ms": 3.291856,
+    "max_ms": 7.358818,
+    "over_period": 0.0,
+    "period_ms": 20.0
+   },
+   "policy": {
+    "n": 927,
+    "median_ms": 0.044059,
+    "p99_ms": 0.129196,
+    "max_ms": 0.178234,
+    "over_period": 0.0,
+    "period_ms": 100.0
+   }
+  },
+  "recovery:ship_terminal": {
+   "flights": 4,
+   "pilot": {
+    "n": 4410,
+    "median_ms": 2.900747,
+    "p99_ms": 4.973843,
+    "max_ms": 5.87875,
+    "over_period": 0.0,
+    "period_ms": 20.0
+   },
+   "policy": {
+    "n": 884,
+    "median_ms": 0.043788,
+    "p99_ms": 0.132866,
+    "max_ms": 0.259752,
+    "over_period": 0.0,
+    "period_ms": 100.0
+   }
+  },
+  "landing:moon_terminal": {
+   "flights": 4,
+   "pilot": {
+    "n": 8049,
+    "median_ms": 0.529926,
+    "p99_ms": 1.014632,
+    "max_ms": 147.866954,
+    "over_period": 0.0004969561436203255,
+    "period_ms": 50.0
+   },
+   "policy": {
+    "n": 4025,
+    "median_ms": 0.048158,
+    "p99_ms": 0.153116,
+    "max_ms": 0.356469,
+    "over_period": 0.0,
+    "period_ms": 100.0
+   }
+  }
+ }
+}
